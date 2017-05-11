@@ -49,7 +49,7 @@ Because widgets are reactive and instantiated lazily, there is no over arching l
 
 ## Setting Properties
 
-![Widget Lifecycle Diagram](https://g.gravizo.com/source/svg/graph_001?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
+![Widget Lifecycle Diagram](https://g.gravizo.com/source/svg/graph_002?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
 <details> 
 <summary></summary>
 graph_002
