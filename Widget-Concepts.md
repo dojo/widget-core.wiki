@@ -47,7 +47,13 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 
 Because widgets are reactive and instantiated lazily, there is no over arching lifecycle.  The basic concept boils down to properties and children in, render out.  There are some subtleties and flexibility to allow advanced use cases.
 
+In order to create the widgeting system, there are some public methods on widget core that are used to create this system, but are not points where a widget author should ever override or overload functionality.  The widgeting system provides other extension mechanisms to adjust behaviour.  The methods are denoted with as `.__method__()` naming convention.
+
 ## Setting Properties
+
+As the main function of a widget is _rendering_ its properties, setting properties is a core part of the widget's _lifecycle_.  The concept is reactive.  A widget should care about what a property's value _is_ or be take action if a property has changed.
+
+Outside of setting the value of `.properties`, the main intent of the lifecycle is to track and calculate differences in properties so that implementors can take particular actions when certain properties change.  The overall process of setting properties is diagramed below:
 
 ![Widget Lifecycle Diagram](https://g.gravizo.com/source/svg/graph_002?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
 <details> 
@@ -67,9 +73,31 @@ graph_002
 graph_002
 </details>
 
+The typical way properties are set on a widget is through the `w()` function and as part of the render process.  Enclosing widgets, during render, propagate the properties the child widget needs to know about to respond properly.  At the very top level, the `Projector` has a public method named `.setProperties()` which is designed to provide a projection the appropriate properties to propagate down into the rest of the projection.
+
+There is also the concept of _state injection_ **[TBC in other section]**
+
+### @diffProperties
+
+`@diffProperties` can be used as a decorator or a function to provide advanced calculation of the differences between a previous property value and the current property value.  This is specifically designed to deal with complex objects where simple comparison is not sufficient.
+
+### @onPropertiesChanged
+
+`@onPropertiesChanged` can be used as a decorator or a function to _hook_ when properties have changed.  If a specific behaviour needs to occur when properties have changed, this is the mechanism for dealing with that.
+
+### .invalidate()
+
+`.invalidate()` is a public method on a widget instance which indicates that something has changed and that the widget is in a _dirty_ state and needs to be re-rendered.  Typically calling this method is automatic as part of the widget system, and when properties have changed, it will be automatically called.  This will start a render cycle.
+
 ## Setting Children
 
+Outside of a widget's properties, it's children is the other main data that is unique to the instance which a widget has to respond to.  Usually widgets will have their children as part of the render, and so setting the children is part of the lifecycle.  Like properties, a widget shouldn't be concerned about what its children _are_ but should be concerned about rendering them.
+
+Unlike properties, there is little complexity to setting children, which is almost exclusively done via the `w()` functions.  The `Projector` does have a public `.setChildren()` method which allows the top level children to be set.  Setting children also implicitly calls `.invalidate()` just like setting properties, which will cause the render cycle to occur.
+
 ## Invalidation and Rendering
+
+The `.invalidate()` method on a widget does two things.  It lets the widget know it is in a _dirty_ state and that it should, when asked, recalculate its render.  The widgeting system also _bubbles_ this up to the enclosing widget, so that it is also marked as _dirty_.  This continues until it reaches the enclosing `Projector`.  When it reaches the `Projector`, it will request a render from each of its children.  The widgeting system provides an automatic cache system so only those widgets which are dirty will actually have their `.render()` function called.
 
 ![Widget Lifecycle Diagram](https://g.gravizo.com/source/svg/graph_001?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
 <details> 
@@ -93,4 +121,33 @@ graph_001
 graph_001
 </details>
 
+The main focus for a widget developer is on the `.render()` method.  For advanced use cases there are the `@beforeRender` and `@afterRender` decorators which can be used to further augment the render cycle.
+
+### .render()
+
+`.render()` is the main method that makes a class of widget unique.  It is the method that widget developers should override.  The method takes no arguments and must return a single `DNode`.  A `DNode` is a virtual DOM abstraction of a DOM node.  There are four valid types of `DNode`s:
+
+* `string` - A string of text which is the text content of the enclosing DOM node.
+* `null` - A placeholder for a virtual DOM node.  Intended to make it easier to deal with children _slots_ when there is no child to currently include in the render.
+* `HNode` - A node that represents an HTML element.  These are typically generated by the `v()` function.
+* `WNode` - A node that represents a widget.  These are typically generated by the `w()` function.
+
+A widget developer would look to express the widgets DOM by taking the `.properties` and `.children` of the widget and generating a virtual DOM structure from them.
+
 ## Destruction
+
+# Event Handling
+
+[TBC]
+
+# Classes
+
+[TBC]
+
+# Theming
+
+[TBC]
+
+# Animations
+
+[TBC]
