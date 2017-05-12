@@ -1,8 +1,8 @@
 # What is a widget?
 
-At the conceptual level a widget is a user interface component which [renders](#invalidation-and-rendering) a [virtual DOM](#virtual-dom) structure.  They take properties and children, interpret those to render a structure.
+At the conceptual level, a widget is a user interface component which [renders](#invalidation-and-rendering) a [virtual DOM](#virtual-dom) structure.  They take properties and children and interpret those to render a structure.
 
-The other duty of a widget is to encapsulate user interactions with its virtual DOM and expose them externally as higher order event listeners, which can be set via the widget properties.
+The other duty of a widget is to encapsulate user interactions with its virtual DOM and expose them externally as higher order event listeners which can be set via the widget properties.
 
 ![Overview of Widget](https://g.gravizo.com/source/svg/graph_003?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
 <details>
@@ -29,7 +29,7 @@ graph_003
 graph_003
 </details>
 
-The [`@dojo/widget-core`](https://github.com/dojo/widget-core) provides a framework that manages widgets, the virtual DOM, and other interactions with the DOM.  Widget classes should all extend originally from `WidgetBase`.  From a widget authors perspective, the main focus is on overridding the `WidgetBase.render()` method.  The main purpose of this method is to take the `.children` and `.properties` that have been set on the widget at runtime and _translating_ into a a virtual DOM structure, which becomes the return of the `.render()` method.  Widget renders are constructed of two main types of objects, virtual DOM nodes and other widgets.  Conceptually, even if a widget is constructed from other widgets, it should be designed in a way where fully encapsulates these widgets.
+The [`@dojo/widget-core`](https://github.com/dojo/widget-core) provides a framework that manages widgets, the virtual DOM, and other interactions with the DOM.  Widget classes should all extend originally from `WidgetBase`.  From a widget authors perspective, the main focus is on overridding the `WidgetBase.render()` method.  The main purpose of this method is to take the `.children` and `.properties` that have been set on the widget at runtime and _translating_ into a virtual DOM structure, which becomes the return of the `.render()` method.  Widget renders are constructed of two main types of objects, virtual DOM nodes and other widgets.  Conceptually, even if a widget is constructed from other widgets, it should be designed in a way that fully encapsulates those widgets.
 
 For a widget author, when a user interacts with a widget, there are two types of interaction, and therefore two way this should be conceptually dealt with:
 
