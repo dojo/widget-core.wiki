@@ -1,6 +1,35 @@
-# Reactivity
+# What is a widget?
 
-The main purpose of a widget is to express it properties and potentially children as virutal DOM.  In most use cases, the widget other doesn't have to worry about instantiation, where it virtual DOM is actually being displayed and if there are changes which might effect how it renders itself.  These sorts of concerns are handled by the widgeting system.
+At the conceptual level a widget is a user interface component which [renders](#invalidation-and-rendering) a [virtual DOM](#virtual-dom) structure.  They take properties and children, interpret those to render a structure.
+
+The other duty of a widget is to encapsulate user interactions with its virtual DOM and expose them externally as higher order event listeners, which can be set via the widget properties.
+
+![Widget Lifecycle Diagram](https://g.gravizo.com/source/svg/graph_003?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
+<details>
+<summary></summary>
+graph_003
+  @startuml
+
+  participant Application as A;
+  participant Widget as W;
+  participant "Virtual DOM" as V;
+  participant "Browser" as B;
+  actor User;
+
+  A -> W: properties;
+  A -> W: children;
+  W -> V: .render();
+  V -> B: <button>;
+  B -> User;
+  User -> B: click;
+  B -> W: onclick();
+  W -> A: onClick();
+
+  @enduml
+graph_003
+</details>
+
+The [`@dojo/widget-core`](https://github.com/dojo/widget-core) provides a framework that manages widgets, the virtual DOM, and other interactions with the DOM.
 
 # Virtual DOM
 
@@ -56,7 +85,7 @@ As the main function of a widget is _rendering_ its properties, setting properti
 Outside of setting the value of `.properties`, the main intent of the lifecycle is to track and calculate differences in properties so that implementors can take particular actions when certain properties change.  The overall process of setting properties is diagramed below:
 
 ![Widget Lifecycle Diagram](https://g.gravizo.com/source/svg/graph_002?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
-<details> 
+<details>
 <summary></summary>
 graph_002
   digraph G {
@@ -100,7 +129,7 @@ Unlike properties, there is little complexity to setting children, which is almo
 The `.invalidate()` method on a widget does two things.  It lets the widget know it is in a _dirty_ state and that it should, when asked, recalculate its render.  The widgeting system also _bubbles_ this up to the enclosing widget, so that it is also marked as _dirty_.  This continues until it reaches the enclosing `Projector`.  When it reaches the `Projector`, it will request a render from each of its children.  The widgeting system provides an automatic cache system so only those widgets which are dirty will actually have their `.render()` function called.
 
 ![Widget Lifecycle Diagram](https://g.gravizo.com/source/svg/graph_001?https%3A%2F%2Fraw.githubusercontent.com%2Fwiki%2Fdojo%2Fwidget-core%2FWidget-Concepts.md)
-<details> 
+<details>
 <summary></summary>
 graph_001
   digraph G {
@@ -116,7 +145,7 @@ graph_001
     ".__render__()" -> ".render()";
     ".render()" -> ".__render__()";
     ".__render__()" -> "@afterRender";
-    "@afterRender" -> ".__render__()"; 
+    "@afterRender" -> ".__render__()";
   }
 graph_001
 </details>
