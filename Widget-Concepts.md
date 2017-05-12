@@ -139,7 +139,7 @@ There is also the concept of _state injection_ **[TBC in other section]**
 
 ## Setting Children
 
-Outside of a widget's properties, it's children is the other main data that is unique to the instance which a widget has to respond to.  Usually widgets will have their children as part of the render, and so setting the children is part of the lifecycle.  Like properties, a widget shouldn't be concerned about what its children _are_ but should be concerned about rendering them.
+Outside of a widget's properties, its children is the other main data that is unique to the instance which a widget has to respond to.  Usually widgets will have their children as part of the render, and so setting the children is part of the lifecycle.  Like properties, a widget shouldn't be concerned about what its children _are_ but should be concerned about rendering them.
 
 Unlike properties, there is little complexity to setting children, which is almost exclusively done via the `w()` functions.  The `Projector` does have a public `.setChildren()` method which allows the top level children to be set.  Setting children also implicitly calls `.invalidate()` just like setting properties, which will cause the render cycle to occur.
 
