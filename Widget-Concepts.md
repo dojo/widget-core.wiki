@@ -81,7 +81,7 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
   - `key` - Because the virtual DOM is fluid and by design the engine cannot tell the difference between a sibling that has the same virtual DOM selector, it cannot always determine which node is being changed.  The `key` property allows _labelling_ of peers.  It can also be used in other situations, like testing, to try to identify parts of the virtual DOM.
   - `afterCreate` - A method which is called after the real DOM node is created.  Relying on the actual DOM nodes is _dangerous_ and can cause unexpected behaviours.  It is strongly recommended that developers do not use this.  There are other tools available from `@dojo/widget-core` which should provide a way for a developer to abstract themselves from knowing directly about the DOM.
   - `afterUpdate` - A method which is called after there has been a change to the DOM node.  Like `afterCreate` above, it is strongly recommended that developers not use this.
-- `children` - This is an array of other virtual DOM, which can addition `v()` children, `w()` children, test for the node as a `string` or an _empty_ placeholder of `null`.
+- `children` - This is an array of other virtual DOM, which can add `v()` children, `w()` children, test for the node as a `string` or an _empty_ placeholder of `null`.
 
 `w()` is very similar to `v()` except instead of describing a HTML element, it describes a widget.  It returns what is called a `WNode` (a widget node).  It also takes up to three arguments:
 
