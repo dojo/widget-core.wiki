@@ -87,7 +87,7 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 
 - `widgetClass` - This is either a widget constructor/class, `string`, or a `symbol`.  When using a `string` or `symbol`, the constructor/class is looked up in the widget registry that the enclosing widget/projector is aware of.
 - `properties` - These are properties that will be set on the widget once instantiated.  It is up to the implementation of the widget to interpret these properties in order to affect its render or behaviour.
-- `children` - These are children that will be set on the widget once instantiated.  How the children are represented in the render or up to the implementation of the widget, though typically, there will be part of the rendered virtual DOM that will contain these as an array of children.
+- `children` - These are children that will be set on the widget once instantiated.  How the children are represented in the render is up to the implementation of the widget, though typically, there will be part of the rendered virtual DOM that will contain these as an array of children.
 
 `w()` does not directly instantiate/create the widget.  A widget is lazily instantiated, when a projector needs to _project_ it onto the DOM.
 
