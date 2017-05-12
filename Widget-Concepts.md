@@ -33,7 +33,7 @@ The [`@dojo/widget-core`](https://github.com/dojo/widget-core) provides a framew
 
 For a widget author, when a user interacts with a widget, there are two types of interaction, and therefore two ways this should be conceptually dealt with:
 
-- The user action is transitional or ephemeral and does not effect the external _state_ of the widget.  For example, typing of keys up until a user indicates that they are ready to proceed.  These transitional states should be managed fully within the widget instance and not _leak_ outside.
+- The user action is transitional or ephemeral and does not affect the external _state_ of the widget.  For example, typing of keys up until a user indicates that they are ready to proceed.  These transitional states should be managed fully within the widget instance and not _leak_ outside.
 - The user action is something that is an external concern.  For example, clicking a _submit_ type of button.  In this case, the widget should expose a higher order listener (e.g. `.onSubmit`) but take no further action.  It should expect that some external actor (the application) will adjust the properties on the widget (e.g. `{ invalid: true }`) which will cause the widget to be invalidated and when the next render is calculated, the `.render()` function would render an _invalid_ state.  The widget should _fire and forget_.
 
 This sort of _reactive_ type of programming is designed to reduce the interdependency between different parts of the application.  This means it becomes far easier to make a change without having an unexpected regression in another part of the application.  It also increases testability, by knowing that for any given input, there is a definitive expected output.
@@ -86,7 +86,7 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 `w()` is very similar to `v()` except instead of describing a HTML element, it describes a widget.  It returns what is called a `WNode` (a widget node).  It also takes up to three arguments:
 
 - `widgetClass` - This is either a widget constructor/class, `string`, or a `symbol`.  When using a `string` or `symbol`, the constructor/class is looked up in the widget registry that the enclosing widget/projector is aware of.
-- `properties` - These are properties that will be set on the widget once instantiated.  It is up to the implementation of the widget to interpret these properties in order to effect its render or behaviour.
+- `properties` - These are properties that will be set on the widget once instantiated.  It is up to the implementation of the widget to interpret these properties in order to affect its render or behaviour.
 - `children` - These are children that will be set on the widget once instantiated.  How the children are represented in the render or up to the implementation of the widget, though typically, there will be part of the rendered virtual DOM that will contain these as an array of children.
 
 `w()` does not directly instantiate/create the widget.  A widget is lazily instantiated, when a projector needs to _project_ it onto the DOM.
