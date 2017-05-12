@@ -99,7 +99,7 @@ In order to create the widgeting system, there are some public methods on widget
 
 ## Setting Properties
 
-As the main function of a widget is _rendering_ its properties, setting properties is a core part of the widget's _lifecycle_.  The concept is reactive.  A widget should care about what a property's value _is_ or be take action if a property has changed.
+As the main function of a widget is _rendering_ its properties, setting properties is a core part of the widget's _lifecycle_.  The concept is reactive.  A widget should care about what a property's value _is_ or take action if a property has changed.
 
 Outside of setting the value of `.properties`, the main intent of the lifecycle is to track and calculate differences in properties so that implementors can take particular actions when certain properties change.  The overall process of setting properties is diagramed below:
 
