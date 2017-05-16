@@ -40,7 +40,7 @@ This sort of _reactive_ type of programming is designed to reduce the interdepen
 
 Well designed widgets do not modify their own properties.  They expect another party to decide what changes to the properties are appropriate.  Well designed widgets also keep internal state to a bare minimum, just enough to ensure that transitional interactions with the user are able to be accomplished.
 
-# How do Dojo 2 Widget compare to Dojo 1 Dijits?
+# How do Dojo 2 Widgets compare to Dojo 1 Dijits?
 
 They are fundamentally different.  For various reasons, Dijits had an involved lifecycle.  That was one of the challenges that was felt needed to be addressed with the Dojo 2 widgeting system.  The lifecycle was focused on the creation of the underlying DOM structure.  In Dojo 2 widgets, there is a very minimalistic lifecycle, in which as a widget developer, when and how a widget is _instantiated_ (created) is not really a consideration.  Widgets come in and out of existance as needed, which is managed lazily by the widgeting system.  A widget developer focus on interpretating its properties and children.
 
