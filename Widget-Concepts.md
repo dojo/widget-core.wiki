@@ -33,8 +33,8 @@ The [`@dojo/widget-core`](https://github.com/dojo/widget-core) provides a framew
 
 For a widget author, when a user interacts with a widget, there are two types of interaction, and therefore two ways this should be conceptually dealt with:
 
-- The user action is transitional or ephemeral and does not affect the external _state_ of the widget.  For example, typing of keys up until a user indicates that they are ready to proceed.  These transitional states should be managed fully within the widget instance and not _leak_ outside.
-- The user action is something that is an external concern.  For example, clicking a _submit_ type of button.  In this case, the widget should expose a higher order listener (e.g. `.onSubmit`) but take no further action.  It should expect that some external actor (the application) will adjust the properties on the widget (e.g. `{ invalid: true }`) which will cause the widget to be invalidated and when the next render is calculated, the `.render()` function would render an _invalid_ state.  The widget should _fire and forget_.
+-   The user action is transitional or ephemeral and does not affect the external _state_ of the widget.  For example, typing of keys up until a user indicates that they are ready to proceed.  These transitional states should be managed fully within the widget instance and not _leak_ outside.
+-   The user action is something that is an external concern.  For example, clicking a _submit_ type of button.  In this case, the widget should expose a higher order listener (e.g. `.onSubmit`) but take no further action.  It should expect that some external actor (the application) will adjust the properties on the widget (e.g. `{ invalid: true }`) which will cause the widget to be invalidated and when the next render is calculated, the `.render()` function would render an _invalid_ state.  The widget should _fire and forget_.
 
 This sort of _reactive_ type of programming is designed to reduce the interdependency between different parts of the application.  This means it becomes far easier to make a change without having an unexpected regression in another part of the application.  It also increases testability, by knowing that for any given input, there is a definitive expected output.
 
@@ -64,8 +64,8 @@ Just as widgets get instantiated lazily, they also get destroyed or disposed of 
 
 The concept of the virtual DOM is one where a developer doesn't directly interact with the DOM, but an abstraction layer converts representations of the DOM into actual DOM elements.  This concept provides several benefits:
 
-- Provides an easier to learn and consistent API for interacting with the DOM.
-- Allows changes to the DOM to be batched up and reduced to only the necessary changes, providing a better end user experience.
+-   Provides an easier to learn and consistent API for interacting with the DOM.
+-   Allows changes to the DOM to be batched up and reduced to only the necessary changes, providing a better end user experience.
 
 The way the virtual DOM manages the DOM is by introducing the concept of a _projector_.  You can think of this as an overhead projector that is put on a wall with the virtual DOM engine going along and tracing out the DOM on the wall that is being projected.  Every time the projector renders, the engine looks for differences from the last render and then applies those to the DOM.
 
@@ -77,8 +77,8 @@ The last constraint listeners/event handlers cannot be added or changed between 
 
 While the Dojo 2 widgeting system uses a virtual DOM engine named [Maquette](http://maquettejs.org/) the system abstracts the developer from the implementation details.  There were two main reasons why this was felt to be a good idea:
 
-- It isolated the widgeting system from the virtual DOM implementation, meaning if required in the future, the engine could be changed without impacting the widgeting system.
-- Give the end developer an abstraction that closer aligned to the way the widgeting system worked.
+-   It isolated the widgeting system from the virtual DOM implementation, meaning if required in the future, the engine could be changed without impacting the widgeting system.
+-   Give the end developer an abstraction that closer aligned to the way the widgeting system worked.
 
 ## Virtual DOM Creation Functions
 
@@ -86,18 +86,15 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 
 `v()` is the function to express _normal_ HTML elements in the DOM.  It returns an object called an `HNode` (HTML node).  There are up to three arguments that can be passed to `v()`:
 
-- `selector` - This is similar to a CSS selector, a string which describes the HTML node.  Typically, the element's tag name is specified (e.g. `div` would generate a `<div></div>` node and `span` would generate a `<span></span>`).  Also the `.` and `#` are recognised.  `.` is like CSS, and sets a class on the node (e.g. `div.foo.bar` would generate a `<div class="foo bar"></div>`).  `#` is also like CSS, and sets the ID of the node (e.g. `div#foo` would generate a `<div id="foo"></div>`).  Using `.` and `#` have some disadvantages, as changes to this string are not applied to the node after it is created.  Therefore it is recommended that setting these in properties are better.
-- `properties` - This is an object which specifies properties for the node.  Most of these properties are _passed through_ to the DOM node, though there are a few that have special meaning:
-  - `key` - Because the virtual DOM is fluid and by design the engine cannot tell the difference between a sibling that has the same virtual DOM selector, it cannot always determine which node is being changed.  The `key` property allows _labelling_ of peers.  It can also be used in other situations, like testing, to try to identify parts of the virtual DOM.
-  - `afterCreate` - A method which is called after the real DOM node is created.  Relying on the actual DOM nodes is _dangerous_ and can cause unexpected behaviours.  It is strongly recommended that developers do not use this.  There are other tools available from `@dojo/widget-core` which should provide a way for a developer to abstract themselves from knowing directly about the DOM.
-  - `afterUpdate` - A method which is called after there has been a change to the DOM node.  Like `afterCreate` above, it is strongly recommended that developers not use this.
-- `children` - This is an array of other virtual DOM, which can add `v()` children, `w()` children, text for the node as a `string` or an _empty_ placeholder of `null`.
+-   `selector` - This is similar to a CSS selector, a string which describes the HTML node.  Typically, the element's tag name is specified (e.g. `div` would generate a `<div></div>` node and `span` would generate a `<span></span>`).  Also the `.` and `#` are recognised.  `.` is like CSS, and sets a class on the node (e.g. `div.foo.bar` would generate a `<div class="foo bar"></div>`).  `#` is also like CSS, and sets the ID of the node (e.g. `div#foo` would generate a `<div id="foo"></div>`).  Using `.` and `#` have some disadvantages, as changes to this string are not applied to the node after it is created.  Therefore it is recommended that setting these in properties are better.
+-   `properties` - This is an object which specifies properties for the node.  Most of these properties are _passed through_ to the DOM node, though there are some that have special meaning, the most notable is `key`. Because the virtual DOM is fluid and by design the engine cannot tell the difference between a sibling that has the same virtual DOM selector, it cannot always determine which node is being changed.  The `key` property allows _labelling_ of peers.  It can also be used in other situations, like testing, to try to identify parts of the virtual DOM.
+-   `children` - This is an array of other virtual DOM, which can add `v()` children, `w()` children, text for the node as a `string` or an _empty_ placeholder of `null`.
 
 `w()` is very similar to `v()` except instead of describing a HTML element, it describes a widget.  It returns what is called a `WNode` (a widget node).  It also takes up to three arguments:
 
-- `widgetClass` - This is either a widget constructor/class, `string`, or a `symbol`.  When using a `string` or `symbol`, the constructor/class is looked up in the widget registry that the enclosing widget/projector is aware of.
-- `properties` - These are properties that will be set on the widget once instantiated.  It is up to the implementation of the widget to interpret these properties in order to affect its render or behaviour.
-- `children` - These are children that will be set on the widget once instantiated.  How the children are represented in the render is up to the implementation of the widget, though typically, there will be part of the rendered virtual DOM that will contain these as an array of children.
+-   `widgetClass` - This is either a widget constructor/class, `string`, or a `symbol`.  When using a `string` or `symbol`, the constructor/class is looked up in the widget registry that the enclosing widget/projector is aware of.
+-   `properties` - These are properties that will be set on the widget once instantiated.  It is up to the implementation of the widget to interpret these properties in order to affect its render or behaviour.
+-   `children` - These are children that will be set on the widget once instantiated.  How the children are represented in the render is up to the implementation of the widget, though typically, there will be part of the rendered virtual DOM that will contain these as an array of children.
 
 `w()` does not directly instantiate/create the widget.  A widget is lazily instantiated, when a projector needs to _project_ it onto the DOM.
 
@@ -105,7 +102,7 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 
 Because widgets are reactive and instantiated lazily, there is no over arching lifecycle.  The basic concept boils down to properties and children in, render out.  There are some subtleties and flexibility to allow advanced use cases.
 
-In order to create the widgeting system, there are some public methods on widget core that are used to create this system, but are not points where a widget author should ever override or overload functionality.  The widgeting system provides other extension mechanisms to adjust behaviour.  The methods are denoted with the `.__method__()` naming convention.
+In order to create the widgeting system, there are some public methods on widget core that are used to create this system, but are not points where a widget author should ever override or overload functionality.  The widgeting system provides a set of decorators that can be used to further customize the behaviour of a widget without overriding methods.
 
 ## Setting Properties
 
@@ -118,16 +115,20 @@ Outside of setting the value of `.properties`, the main intent of the lifecycle 
 <summary></summary>
 graph_002
   digraph G {
-    ".__setProperties__()" [shape=box, style=filled];
-    "@diffProperties" [shape=box, style=dotted];
-    "@onPropertiesChanged" [shape=box, style=dotted];
-    ".invalidate()" [shape=box];
-    ".__setProperties__()" -> "@diffProperties";
-    "@diffProperties" -> ".__setProperties__()";
-    ".__setProperties__()" -> "@onPropertiesChanged";
-    ".__setProperties__()" -> ".properties";
-    ".__setProperties__()" -> ".invalidate()";
+
+```
+".setProperties()" [shape=box, style=filled];
+"@diffProperties" [shape=box, style=dotted];
+".invalidate()" [shape=box];
+".setProperties()" -> "@diffProperties";
+"@diffProperties" -> ".setProperties()";
+".setProperties()" -> ".properties";
+".setProperties()" -> ".invalidate()";
+".invalidate()" -> ".setProperties()"
+```
+
   }
+
 graph_002
 </details>
 
@@ -135,17 +136,9 @@ The typical way properties are set on a widget is through the `w()` function and
 
 There is also the concept of _state injection_ **[TBC in other section]**
 
-### @diffProperties
+By default, the incoming properties and the current properties are diffed using a strategy that ignores functions, does a shallow compare of objects, and a reference compare to all other values. Diff strategies can be customized at the property level by using the `@diffProperty` decorator. You may have to customize, or provide your own, diffing strategy to deal with complex property types.
 
-`@diffProperties` can be used as a decorator or a function to provide advanced calculation of the differences between a previous property value and the current property value.  This is specifically designed to deal with complex objects where simple comparison is not sufficient.
-
-### @onPropertiesChanged
-
-`@onPropertiesChanged` can be used as a decorator or a function to _hook_ when properties have changed.  If a specific behaviour needs to occur when properties have changed, this is the mechanism for dealing with that.
-
-### .invalidate()
-
-`.invalidate()` is a public method on a widget instance which indicates that something has changed and that the widget is in a _dirty_ state and needs to be re-rendered.  Typically calling this method is automatic as part of the widget system, and when properties have changed, it will be automatically called.  This will start a render cycle.
+Normally, the widget does not receive feedback when it's properties change, the widget simply re-renders. By applying the `@diffProperty` decorator on an instance method, the widget can be notified when a property changes.
 
 ## Setting Children
 
@@ -162,22 +155,27 @@ The `.invalidate()` method on a widget does two things.  It lets the widget know
 <summary></summary>
 graph_001
   digraph G {
-    aize ="4,4";
-    ".invalidate()" [shape=box];
-    "@beforeRender" [shape=box, style=dotted];
-    ".__render__()" [shape=box, style=filled];
-    ".render()" [shape=box];
-    "@afterRender" [shape=box, style=dotted];
-    ".invalidate()" -> ".__render__()";
-    ".__render__()" -> "@beforeRender";
-    "@beforeRender" -> ".__render__()";
-    ".__render__()" -> ".render()";
-    ".render()" -> ".__render__()";
-    ".__render__()" -> "@afterRender";
-    "@afterRender" -> ".__render__()";
+
+```
+size ="4,4";
+".invalidate()" [shape=box];
+"@beforeRender" [shape=box, style=dotted];
+".render()" [shape=box];
+"@afterRender" [shape=box, style=dotted];
+".invalidate()" -> "@beforeRender";
+"@beforeRender" -> ".invalidate()"
+".invalidate()" -> ".render()"
+".render()" -> ".invalidate()"
+".invalidate()" -> "@afterRender"
+"@afterRender" -> ".invalidate()"
+```
+
   }
+
 graph_001
 </details>
+
+The `.invalidate()` method is called automatically when when the widget's properties or children have changed.
 
 The main focus for a widget developer is on the `.render()` method.  For advanced use cases there are the `@beforeRender` and `@afterRender` decorators which can be used to further augment the render cycle.
 
@@ -185,18 +183,20 @@ The main focus for a widget developer is on the `.render()` method.  For advance
 
 `.render()` is the main method that makes a class of widget unique.  It is the method that widget developers should override.  The method takes no arguments and must return a single `DNode`.  A `DNode` is a virtual DOM abstraction of a DOM node.  There are four valid types of `DNode`s:
 
-- `string` - A string of text which is the text content of the enclosing DOM node.
-- `null` - A placeholder for a virtual DOM node.  Intended to make it easier to deal with children _slots_ when there is no child to currently include in the render.
-- `HNode` - A node that represents an HTML element.  These are typically generated by the `v()` function.
-- `WNode` - A node that represents a widget.  These are typically generated by the `w()` function.
+-   `string` - A string of text which is the text content of the enclosing DOM node.
+-   `null` - A placeholder for a virtual DOM node.  Intended to make it easier to deal with children _slots_ when there is no child to currently include in the render.
+-   `HNode` - A node that represents an HTML element.  These are typically generated by the `v()` function.
+-   `WNode` - A node that represents a widget.  These are typically generated by the `w()` function.
 
 A widget developer would look to express the widgets DOM by taking the `.properties` and `.children` of the widget and generating a virtual DOM structure from them.
 
 ## Destruction
 
+Widgets that are no longer referenced through another widget's `render` method, and are thus detached from the virtual node system, are automatically destroyed. During the destruction process, any handles added with `.own` will be destroyed.
+
 # Event Handling
 
-[TBC]
+In Dojo 1, dijits would emit events using DOM events. In Dojo 2, events are not treated specially, and instead are simply reported using callback properties. Instead of listening for a click event on a button, you would add an `onClick: this.buttonClicked` property while creating the `w` node for the button. The `buttonClicked` method in your widget would then fire when the button was clicked. 
 
 # Classes
 
