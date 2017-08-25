@@ -190,6 +190,17 @@ The main focus for a widget developer is on the `.render()` method.  For advance
 
 A widget developer would look to express the widgets DOM by taking the `.properties` and `.children` of the widget and generating a virtual DOM structure from them.
 
+## Meta
+
+Some operations can only be performed with an actual DOM node, as opposed to a `v` node, such as getting the on-page dimensions of an element, or using intersection observers. The widget system provides access to DOM node and DOM node-dependent properties using widget meta. A few meta are provided out of the box:
+
+-   `Dimensions` - Provide dimension information about a `v` node. The node's size, position, and scroll properties are returned.
+-   `Intersection` - Set up an [Intersection Observer](https://github.com/w3c/IntersectionObserver/blob/gh-pages/explainer.md) for a node and have the widget invalidated when the intersection values change.
+
+Note that meta values are handled _synchronously_, so it is possible that you will receive a default value if the node you are requesting Dimensions for does not exist. Synchronous meta calls help keep your `render()` methods clean of unwanted async side-effects.
+
+If the built-in meta does not provide what you need, it is easy to create your own meta implementations.
+
 ## Destruction
 
 Widgets that are no longer referenced through another widget's `render` method, and are thus detached from the virtual node system, are automatically destroyed. During the destruction process, any handles added with `.own` will be destroyed.
