@@ -56,7 +56,7 @@ Dijits were instantiated (_created_) either programatically (e.g. `var button = 
 
 Is it best to think of the virtual DOM as a tree of _descriptor_ nodes, which provide information to the engine to determine what the DOM should look like.  The virtual DOM engine determines efficiently the changes it needs to make by _walking_ down from the _root_ of the virtual DOM `Projector`.  The virtual DOM system tries to be efficient as possible, which means that it only instantiates (_creates_) widgets when they are actually part of the DOM.  This is sometimes called _lazy instantiation_.  This means as a widget developer, you are not sure when and how your widgets will get created.  Also, the widget's `.render()` function only gets called when the widget system _knows_ there might be a change that could affect the output of `.render()`.  The main focus of the widget developer is to _respond_ properly when requested.  This means that _when_ and _how_ instances of your widget get created aren't important.
 
-Using the `w()` function actually just _describes_ the widget versus actually instantiating the widget.  The widgeting system takes a look at the widget class, the properties and the children and determines what it needs to do if that widget is going to be rendered.  If it doesn't have a specific instance it will create one.  It will then inform the existing instance, or the new one, of its properties and children.  Part of `WidgetBase` will efficiently determine if the `.properties` or `.children` have changed in a way that is likely to _invalidate_ the last render of the widget.  If that is the case, the widget will invalidate itself and subsequently the `.render()` method on the widget will be called in the correct order as part of the virtual DOM.  All of this behaviour is automatic to the widgeting system and not something the widget author has to concern themselves with.
+Using the `w()` function actually just _describes_ the widget versus actually instantiating the widget.  The widgeting system takes a look at the widget class, the properties and the children and determines what it needs to do if that widget is going to be rendered.  If it doesn't have a specific instance it will create one.  It will then inform the existing instance, or the new one, of its properties and children.  Part of `WidgetBase` will efficiently determine if the `.properties` or `.children` have changed in a way that is likely to _invalidate_ the last render of the widget.  If that is the case, the widget will invalidate itself and subsequently the `.render()` method on the widget will be called in the correct order as part of the virtual DOM.  All of this behavior is automatic to the widgeting system and not something the widget author has to concern themselves with.
 
 Just as widgets get instantiated lazily, they also get destroyed or disposed of lazily.  The widget system provides a higher order garbage collection of disconnected widgets that are no longer part of the virtual DOM.  The only thing that a widget developer needs to worry about is leveraging the Dojo 2 `Destroyable` functionality and having the instance `.own()` any destruction handles it might need for cleanup.
 
@@ -93,7 +93,7 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 `w()` is very similar to `v()` except instead of describing a HTML element, it describes a widget.  It returns what is called a `WNode` (a widget node).  It also takes up to three arguments:
 
 -   `widgetClass` - This is either a widget constructor/class, `string`, or a `symbol`.  When using a `string` or `symbol`, the constructor/class is looked up in the widget registry that the enclosing widget/projector is aware of.
--   `properties` - These are properties that will be set on the widget once instantiated.  It is up to the implementation of the widget to interpret these properties in order to affect its render or behaviour.
+-   `properties` - These are properties that will be set on the widget once instantiated.  It is up to the implementation of the widget to interpret these properties in order to affect its render or behavior.
 -   `children` - These are children that will be set on the widget once instantiated.  How the children are represented in the render is up to the implementation of the widget, though typically, there will be part of the rendered virtual DOM that will contain these as an array of children.
 
 `w()` does not directly instantiate/create the widget.  A widget is lazily instantiated, when a projector needs to _project_ it onto the DOM.
@@ -102,7 +102,7 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 
 Because widgets are reactive and instantiated lazily, there is no over arching lifecycle.  The basic concept boils down to properties and children in, render out.  There are some subtleties and flexibility to allow advanced use cases.
 
-In order to create the widgeting system, there are some public methods on widget core that are used to create this system, but are not points where a widget author should ever override or overload functionality.  The widgeting system provides a set of decorators that can be used to further customize the behaviour of a widget without overriding methods.
+In order to create the widgeting system, there are some public methods on widget core that are used to create this system, but are not points where a widget author should ever override or overload functionality.  The widgeting system provides a set of decorators that can be used to further customize the behavior of a widget without overriding methods.
 
 ## Setting Properties
 
@@ -207,7 +207,7 @@ Widgets that are no longer referenced through another widget's `render` method, 
 
 # Event Handling
 
-In Dojo 1, dijits would emit events using DOM events. In Dojo 2, events are not treated specially, and instead are simply reported using callback properties. Instead of listening for a click event on a button, you would add an `onClick: this.buttonClicked` property while creating the `w` node for the button. The `buttonClicked` method in your widget would then fire when the button was clicked. 
+In Dojo 1, Dijits would emit events using DOM events. In Dojo 2, events are not treated specially, and instead are simply reported using callback properties. Instead of listening for a click event on a button, you would add an `onClick: this.buttonClicked` property while creating the `w` node for the button. The `buttonClicked` method in your widget would then fire when the button was clicked. 
 
 # Classes
 
