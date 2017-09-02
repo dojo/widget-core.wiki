@@ -98,6 +98,14 @@ There are two core virtual DOM creation functions, `v()` and `w()`.
 
 `w()` does not directly instantiate/create the widget.  A widget is lazily instantiated, when a projector needs to _project_ it onto the DOM.
 
+### Important properties
+
+There are several properties are important when dealing with widgets and virtual DOM nodes.
+
+The `key` property is used for two purposes by the widgeting system.  The first is that a `key` is used when rendering the virtual DOM to disambiguate siblings that appear to be the same type.  For example if you have two `<div>` elements as siblings of each other and on the first render, one has a class of `foo` and the other has the class of `bar`, but on the second render, there is only one `<div>` with the class of `baz`, the rendering engine can't tell which node was removed and which node was changed.  This is where `key` provides that information to the rendering engine to determine which node is which and make the most efficient mutations to the DOM.
+
+The other purpose is that when referencing parts of the virtual DOM, several parts of the widgeting system use the `key` as an identifier (e.g. the Meta system described below).  In all these cases though, the `key` is essentially scoped to the widget instance, so it only needs to be unique within the widget class.
+
 # Lifecycle
 
 Because widgets are reactive and instantiated lazily, there is no over arching lifecycle.  The basic concept boils down to properties and children in, render out.  There are some subtleties and flexibility to allow advanced use cases.
